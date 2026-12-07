@@ -12,6 +12,7 @@ RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
         'isc-kea-dhcp4=3.2.1-*' 'isc-kea-pgsql=3.2.1-*' 'isc-kea-admin=3.2.1-*' \
+        'isc-kea-hooks=3.2.1-*' \
         'isc-stork-agent=2.6.0.*' postgresql-client; \
     apt-get purge -y --auto-remove curl; \
     rm -rf /var/lib/apt/lists/*; \
