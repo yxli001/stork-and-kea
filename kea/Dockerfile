@@ -10,7 +10,9 @@ RUN set -eux; \
         'deb [signed-by=/usr/share/keyrings/isc-stork.asc] https://dl.cloudsmith.io/public/isc/stork/deb/debian trixie main' \
         > /etc/apt/sources.list.d/isc.list; \
     apt-get update; \
-    apt-get install -y --no-install-recommends 'isc-kea-dhcp4=3.2.1-*' 'isc-stork-agent=2.6.0.*'; \
+    apt-get install -y --no-install-recommends \
+        'isc-kea-dhcp4=3.2.1-*' 'isc-kea-pgsql=3.2.1-*' 'isc-kea-admin=3.2.1-*' \
+        'isc-stork-agent=2.6.0.*' postgresql-client; \
     apt-get purge -y --auto-remove curl; \
     rm -rf /var/lib/apt/lists/*; \
     install -d -m 0750 /run/kea
